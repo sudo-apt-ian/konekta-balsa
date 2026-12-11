@@ -1,0 +1,10 @@
+# Private uploads (research proposals / endorsement letters). Never served directly.
+# Access is only possible through api/file.php, which checks ownership/role.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+

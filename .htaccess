@@ -1,0 +1,95 @@
+# ============================================================
+# WAVERESERVE — Apache Security & Rewrite Configuration
+# ============================================================
+
+# Prevent directory listing
+Options -Indexes
+
+# ── Friendly error pages ─────────────────────────────────────
+# NOTE: these paths are absolute from the domain root. If the app is deployed
+# inside a subfolder, prefix them (e.g. /waverserve/public/404.php).
+ErrorDocument 403 /public/403.php
+ErrorDocument 404 /public/404.php
+
+# ── Production environment variables (Hostinger / cPanel) ────
+# Uncomment and set these to enable password-reset email delivery.
+# SetEnv APP_URL https://yourdomain.com
+# SetEnv MAIL_FROM no-reply@yourdomain.com
+
+# Protect sensitive files (dotfiles, SQL dumps, docs, logs, backups, configs)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|md|log|bak|old|orig|swp|dist|lock|ini|sh|yml|yaml|json|zip|tar|gz|tgz|7z|rar|phar|env)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ── HTTPS enforcement (production only) ───────────────────
+    # Skipped automatically for localhost and private LAN IPs (for cellphone testing on XAMPP).
+    # Also honours TLS-terminating proxies. Public domain names still force HTTPS.
+    # Excludes free subdomains (InfinityFree / Byet) unless custom SSL is provisioned.
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\]|192\.168\.[0-9]+\.[0-9]+|10\.[0-9]+\.[0-9]+\.[0-9]+|172\.(1[6-9]|2[0-9]|3[0-1])\.[0-9]+\.[0-9]+)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTP_HOST} !(\.42web\.io|\.infinityfreeapp\.com|\.epizy\.com|\.rf\.gd|\.free\.nf|\.wuaze\.com|\.great-site\.net|\.is-great\.net|\.kesug\.com|\.ct\.ws|\.lovestoblog\.com)$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # ── Block internal / development directories ──────────────
+    # Serve the project's own 403 page (works in root and subfolder deploys;
+    # the script sets HTTP 403 itself).
+    RewriteRule ^config/ public/403.php [L]
+    RewriteRule ^includes/ public/403.php [L]
+    RewriteRule ^database/ public/403.php [L]
+    RewriteRule ^design-system/ public/403.php [L]
+    RewriteRule ^tests/ public/403.php [L]
+    RewriteRule ^scratch/ public/403.php [L]
+    RewriteRule ^docs/ public/403.php [L]
+    RewriteRule ^\.superpowers/ public/403.php [L]
+    RewriteRule ^\.agents/ public/403.php [L]
+
+    # ── Friendly 404 for unknown paths ────────────────────────
+    # Uses a relative target so it also works when the app lives in a
+    # subfolder (e.g. http://localhost/WAVERESERVE/). Real files/dirs are
+    # never touched, and the security blocks above run first.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ public/404.php [L]
+</IfModule>
+
+# ── Security headers ─────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    # Legacy XSS auditor is removed from modern browsers and can introduce issues; disable explicitly.
+    Header always set X-XSS-Protection "0"
+
+    # HSTS — only sent over HTTPS (never on plain-HTTP localhost).
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+
+    # CSP, enforced part: low-risk directives that cannot break the current pages.
+    Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+
+    # CSP, full policy in REPORT-ONLY mode first. The pages use inline <style>/<script> and the
+    # jsDelivr / Google Fonts CDNs. Watch the browser console for violations, then (after fixing
+    # or allow-listing) rename this header to Content-Security-Policy to enforce it.
+    Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'"
+</IfModule>
+
+# PHP error display — Off in production, errors go to log only
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_reporting 32767
+</IfModule>
+
+# Upload size limits
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+</IfModule>

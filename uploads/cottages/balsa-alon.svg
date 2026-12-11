@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1F2A44"/>
+      <stop offset="100%" stop-color="#8C4A32"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B4D6E"/>
+      <stop offset="100%" stop-color="#0B2340"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="340" fill="url(#sky)"/>
+  <circle cx="760" cy="130" r="54" fill="#F2A65A" opacity="0.28"/>
+  <circle cx="760" cy="130" r="32" fill="#F2A65A" opacity="0.55"/>
+  <path d="M0,340 L0,275 Q140,210 290,265 T610,250 T960,270 L960,340 Z" fill="#102F54" opacity="0.45"/>
+  <path d="M180,340 Q340,245 520,295 T960,280 L960,340 Z" fill="#0B2340" opacity="0.65"/>
+  <rect y="335" width="960" height="265" fill="url(#sea)"/>
+  <g stroke="#FAF7F2" stroke-width="2" opacity="0.22">
+    <line x1="140" y1="395" x2="820" y2="395"/>
+    <line x1="210" y1="425" x2="750" y2="425"/>
+    <line x1="260" y1="460" x2="690" y2="460"/>
+    <line x1="180" y1="505" x2="790" y2="505"/>
+  </g>
+  <rect x="230" y="352" width="500" height="18" rx="9" fill="#8C6D3F"/>
+  <rect x="245" y="366" width="470" height="12" rx="6" fill="#6E532B"/>
+  <rect x="255" y="336" width="450" height="16" fill="#C49A5C"/>
+  <g fill="#5C4322">
+    <rect x="295" y="220" width="12" height="118"/>
+    <rect x="415" y="210" width="12" height="128"/>
+    <rect x="535" y="210" width="12" height="128"/>
+    <rect x="655" y="220" width="12" height="118"/>
+  </g>
+  <rect x="335" y="235" width="290" height="101" fill="#163554" stroke="#D9B882" stroke-width="3"/>
+  <rect x="365" y="255" width="95" height="62" fill="#F2A65A" opacity="0.72"/>
+  <rect x="495" y="255" width="95" height="62" fill="#F2A65A" opacity="0.72"/>
+  <line x1="265" y1="305" x2="700" y2="305" stroke="#E9DCC3" stroke-width="4"/>
+  <polygon points="215,232 480,126 745,232" fill="#6B4C2B"/>
+  <polygon points="240,232 480,142 720,232" fill="#9E7B47" opacity="0.55"/>
+  <line x1="680" y1="340" x2="680" y2="415" stroke="#FAF7F2" stroke-width="4"/>
+  <line x1="702" y1="340" x2="702" y2="415" stroke="#FAF7F2" stroke-width="4"/>
+  <line x1="680" y1="362" x2="702" y2="362" stroke="#FAF7F2" stroke-width="3"/>
+  <line x1="680" y1="382" x2="702" y2="382" stroke="#FAF7F2" stroke-width="3"/>
+  <line x1="680" y1="402" x2="702" y2="402" stroke="#FAF7F2" stroke-width="3"/>
+  <rect x="36" y="496" width="560" height="68" rx="4" fill="#0B2340" opacity="0.86"/>
+  <text x="58" y="527" fill="#FAF7F2" font-family="Georgia, serif" font-size="22" font-weight="bold">Balsa Alon — Sunset Lounge Balsa</text>
+  <text x="58" y="550" fill="#E9DCC3" font-family="sans-serif" font-size="13" letter-spacing="1.5">WEST POINT LAGOON · MOORING A3 · UP TO 8 GUESTS</text>
+</svg>

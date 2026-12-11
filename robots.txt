@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /guest/
+Disallow: /staff/
+Disallow: /trainee/
+Disallow: /account/
+Disallow: /api/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /researcher/
+Disallow: /uploads/payments/
+
+Sitemap: https://konektabalsa.site/sitemap.xml

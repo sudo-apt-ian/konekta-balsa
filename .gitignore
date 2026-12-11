@@ -1,0 +1,47 @@
+# Environment & Secrets
+.env
+.env.local
+config/db_credentials.php
+config/mail.php
+config/google_oauth.php
+
+# Build / deployment artifacts (must never be web-accessible)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Temporary & Scratch Files
+scratch/
+tmp/
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Local AI / Agent Tooling
+.agents/
+.superpowers/
+.interface-design/
+antigravity-ascii-wallpapers/
+skills-lock.json
+
+# User-Uploaded Runtime Files (keep folder structure & .htaccess)
+uploads/payments/*
+!uploads/payments/.gitkeep
+!uploads/payments/.htaccess
+uploads/research/*
+!uploads/research/.gitkeep
+!uploads/research/.htaccess
+uploads/receipts/*
+!uploads/receipts/.gitkeep
+uploads/avatars/*
+!uploads/avatars/.gitkeep
