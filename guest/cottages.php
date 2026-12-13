@@ -88,6 +88,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if ($guestsCount < 1) {
         $errors[] = 'Please enter at least 1 guest (including children below 5 years old).';
     }
+    if (empty($_POST['agree_terms'])) {
+        $errors[] = 'Please agree to the Terms & Conditions (including the no-refund, rebook-only policy) before submitting your reservation.';
+    }
 
     if (!in_array($downPaymentMode, ['gcash', 'maya', 'bank_transfer', 'cash'], true)) {
         $downPaymentMode = 'gcash';
@@ -545,6 +548,16 @@ include __DIR__ . '/../includes/header.php';
                 <li>The reservation must be <strong>reviewed and confirmed by the administrator</strong>.</li>
                 <li>A unique booking reference number is generated upon submission.</li>
               </ul>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="booking_agree_terms" name="agree_terms" value="1" required
+                       <?= !empty($_POST['agree_terms']) ? 'checked' : '' ?> />
+                <label class="form-check-label small" for="booking_agree_terms">
+                  I agree to Kuya Jessie's
+                  <a href="<?= e(BASE_URL) ?>/public/terms.php" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
+                  (including the non-refundable, rebook-only reservation fee policy) and
+                  <a href="<?= e(BASE_URL) ?>/public/privacy.php" target="_blank" rel="noopener noreferrer">Data Privacy Policy</a>.
+                </label>
+              </div>
               <button type="submit" id="kbSubmitResBtn" class="kb-btn-primary w-100 py-2 fs-6">
                 <i class="bi bi-calendar2-check me-1"></i> Submit Floating Cottage Reservation
               </button>

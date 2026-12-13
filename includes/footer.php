@@ -77,7 +77,13 @@ $checkOutTime       = getSetting('check_out_time', '12:00');
     <hr class="kb-footer-rule" />
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small kb-footer-meta">
       <span>&copy; <?= date('Y') ?> Kuya Jessie's Floating Houses. All rights reserved.</span>
-      <span>Sitio Bulihan, Brgy. Gulod, Calatagan, Batangas</span>
+      <span class="d-flex flex-wrap align-items-center gap-2">
+        <a href="<?= e(BASE_URL) ?>/public/terms.php">Terms &amp; Conditions</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="<?= e(BASE_URL) ?>/public/privacy.php">Privacy Policy</a>
+        <span aria-hidden="true">&middot;</span>
+        <span>Sitio Bulihan, Brgy. Gulod, Calatagan, Batangas</span>
+      </span>
     </div>
   </div>
 </footer>

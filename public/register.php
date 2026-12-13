@@ -73,6 +73,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         if ($password !== $confirmPassword) {
             $errors[] = 'Passwords do not match.';
         }
+        if (empty($_POST['agree_terms'])) {
+            $errors[] = 'You must agree to the Terms & Conditions and Data Privacy Policy to create an account.';
+        }
 
         // Prevent privilege escalation: only guest, trainee, and researcher allowed
         $allowedRoles = [ROLE_GUEST, ROLE_TRAINEE, ROLE_RESEARCHER];
@@ -312,7 +315,18 @@ include __DIR__ . '/../includes/auth_header.php';
       </div>
     </div>
 
-    <button type="submit" class="kb-btn-primary w-100 mt-4">Create Account</button>
+    <div class="form-check mt-3">
+      <input class="form-check-input" type="checkbox" id="agree_terms" name="agree_terms" value="1" required
+             <?= !empty($_POST['agree_terms']) ? 'checked' : '' ?> />
+      <label class="form-check-label small" for="agree_terms">
+        I have read and agree to the
+        <a href="<?= e(BASE_URL) ?>/public/terms.php" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
+        and
+        <a href="<?= e(BASE_URL) ?>/public/privacy.php" target="_blank" rel="noopener noreferrer">Data Privacy Policy</a>.
+      </label>
+    </div>
+
+    <button type="submit" class="kb-btn-primary w-100 mt-3">Create Account</button>
   </form>
 
   <?php if (isGoogleOAuthConfigured()): ?>
