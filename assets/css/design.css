@@ -4926,7 +4926,7 @@ select.kb-select {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-right: 2.35rem;
+  padding-right: 2.55rem !important;
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 14px 10px;

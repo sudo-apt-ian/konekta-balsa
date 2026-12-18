@@ -23,6 +23,7 @@ tmp/
 Thumbs.db
 .vscode/
 .idea/
+.pio/
 ~$*.docx
 ~$*.xlsx
 ~$*.pptx

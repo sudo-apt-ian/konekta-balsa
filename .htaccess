@@ -50,6 +50,12 @@ ErrorDocument 404 /public/404.php
     RewriteRule ^\.superpowers/ public/403.php [L]
     RewriteRule ^\.agents/ public/403.php [L]
 
+    # ── IoT ESP32 RFID API clean routes (extensionless) ───────
+    # Allows ESP32 firmware to call /api/cards, /api/checkin, and /api/checkins
+    RewriteRule ^api/cards/?$ api/cards.php [L,QSA]
+    RewriteRule ^api/checkin/?$ api/checkin.php [L,QSA]
+    RewriteRule ^api/checkins/?$ api/checkins.php [L,QSA]
+
     # ── Friendly 404 for unknown paths ────────────────────────
     # Uses a relative target so it also works when the app lives in a
     # subfolder (e.g. http://localhost/WAVERESERVE/). Real files/dirs are

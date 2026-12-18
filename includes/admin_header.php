@@ -39,7 +39,7 @@ $pageHeading        = $pageHeading ?? 'Sanctuary Administration';
 $pageSubheading     = $pageSubheading ?? "Kuya Jessie's Floating Houses Management Console";
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en">  
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -81,6 +81,9 @@ $pageSubheading     = $pageSubheading ?? "Kuya Jessie's Floating Houses Manageme
     </a>
     <a href="<?= e(BASE_URL) ?>/admin/cottages.php" class="kb-app-link <?= $currentAdminScript === 'cottages.php' ? 'active' : '' ?>">
       <i class="bi bi-house-door" aria-hidden="true"></i> Cottages &amp; Blackouts
+    </a>
+    <a href="<?= e(BASE_URL) ?>/admin/rfid.php" class="kb-app-link <?= $currentAdminScript === 'rfid.php' ? 'active' : '' ?>">
+      <i class="bi bi-upc-scan" aria-hidden="true"></i> RFID Pier Check-In
     </a>
     <a href="<?= e(BASE_URL) ?>/admin/activities.php" class="kb-app-link <?= $currentAdminScript === 'activities.php' ? 'active' : '' ?>">
       <i class="bi bi-water" aria-hidden="true"></i> Water Activities
